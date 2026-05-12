@@ -1,5 +1,6 @@
 import { createClient } from "@/lib/supabase/server"
 import { DashboardNav } from "@/components/dashboard-nav"
+import { HeroBanner } from "@/components/hero-banner"
 import { StatCard } from "@/components/stat-card"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
@@ -37,11 +38,12 @@ export default async function OverviewPage() {
   return (
     <div className="min-h-screen bg-background">
       <DashboardNav />
+      <HeroBanner />
       <main className="container py-8">
         <div className="mb-8">
           <h1 className="text-3xl font-bold text-foreground">Таблица успехов</h1>
           <p className="text-muted-foreground mt-1">
-               Статистика лучших кабанчиков OMC
+            Статистика лучших кабанчиков OMC
           </p>
         </div>
 

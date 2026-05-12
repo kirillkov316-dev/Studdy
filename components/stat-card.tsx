@@ -23,7 +23,13 @@ export function StatCard({
   className,
 }: StatCardProps) {
   return (
-    <Card className={cn("relative overflow-hidden", className)}>
+    <Card className={cn(
+      "relative overflow-hidden",
+      "bg-card/50 backdrop-blur-md border-border/50",
+      "transition-all duration-300 ease-out",
+      "hover:scale-[1.02] hover:shadow-lg hover:shadow-primary/10 hover:border-primary/30",
+      className
+    )}>
       <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
         <CardTitle className="text-sm font-medium text-muted-foreground">
           {title}
