@@ -19,6 +19,7 @@ export default function PlayersPage() {
     const { data } = await supabase
       .from("players")
       .select("*")
+      .neq("position", "Goalkeeper")
       .order("goals_scored", { ascending: false })
     setPlayers(data ?? [])
     setLoading(false)

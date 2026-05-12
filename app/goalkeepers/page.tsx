@@ -17,8 +17,9 @@ export default function GoalkeepersPage() {
 
   const fetchGoalkeepers = useCallback(async () => {
     const { data } = await supabase
-      .from("goalkeepers")
+      .from("players")
       .select("*")
+      .eq("position", "Goalkeeper")
       .order("clean_sheets", { ascending: false })
     setGoalkeepers(data ?? [])
     setLoading(false)
@@ -29,17 +30,17 @@ export default function GoalkeepersPage() {
   }, [fetchGoalkeepers])
 
   const handleAdd = async (data: GoalkeeperFormData) => {
-    await supabase.from("goalkeepers").insert(data)
+    await supabase.from("players").insert({ ...data, position: "Goalkeeper" })
     fetchGoalkeepers()
   }
 
   const handleUpdate = async (id: string, data: GoalkeeperFormData) => {
-    await supabase.from("goalkeepers").update(data).eq("id", id)
+    await supabase.from("players").update(data).eq("id", id)
     fetchGoalkeepers()
   }
 
   const handleDelete = async (id: string) => {
-    await supabase.from("goalkeepers").delete().eq("id", id)
+    await supabase.from("players").delete().eq("id", id)
     fetchGoalkeepers()
   }
 

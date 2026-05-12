@@ -30,7 +30,9 @@ export function GoalkeeperForm({
   const [loading, setLoading] = useState(false)
   const [formData, setFormData] = useState<GoalkeeperFormData>({
     name: goalkeeper?.name ?? "",
+    position: "Goalkeeper",
     matches_played: goalkeeper?.matches_played ?? 0,
+    goals_scored: goalkeeper?.goals_scored ?? 0,
     goals_conceded: goalkeeper?.goals_conceded ?? 0,
     clean_sheets: goalkeeper?.clean_sheets ?? 0,
   })
@@ -41,7 +43,7 @@ export function GoalkeeperForm({
     try {
       await onSubmit(formData)
       onOpenChange(false)
-      setFormData({ name: "", matches_played: 0, goals_conceded: 0, clean_sheets: 0 })
+      setFormData({ name: "", position: "Goalkeeper", matches_played: 0, goals_scored: 0, goals_conceded: 0, clean_sheets: 0 })
     } finally {
       setLoading(false)
     }

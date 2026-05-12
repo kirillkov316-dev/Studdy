@@ -1,14 +1,20 @@
 import { createClient } from "@/lib/supabase/server"
 import { DashboardNav } from "@/components/dashboard-nav"
 import { AnalyticsCharts } from "@/components/analytics-charts"
+import { isGoalkeeper } from "@/lib/types"
+import type { Player } from "@/lib/types"
 
 export default async function AnalyticsPage() {
   const supabase = await createClient()
 
-  const [{ data: players }, { data: goalkeepers }] = await Promise.all([
-    supabase.from("players").select("*").order("goals_scored", { ascending: false }),
-    supabase.from("goalkeepers").select("*").order("clean_sheets", { ascending: false }),
-  ])
+  const { data: allPlayers } = await supabase
+    .from("players")
+    .select("*")
+    .order("goals_scored", { ascending: false })
+
+  const players = (allPlayers ?? []) as Player[]
+  const outfieldPlayers = players.filter(p => !isGoalkeeper(p.position))
+  const goalkeepers = players.filter(p => isGoalkeeper(p.position))
 
   return (
     <div className="min-h-screen bg-background">
@@ -22,8 +28,8 @@ export default async function AnalyticsPage() {
         </div>
 
         <AnalyticsCharts 
-          players={players ?? []} 
-          goalkeepers={goalkeepers ?? []} 
+          players={outfieldPlayers} 
+          goalkeepers={goalkeepers} 
         />
       </main>
     </div>

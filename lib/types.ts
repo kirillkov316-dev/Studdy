@@ -12,6 +12,9 @@ export interface Player {
   updated_at: string
 }
 
+// Goalkeeper is the same as Player with position 'Goalkeeper'
+export type Goalkeeper = Player
+
 export interface PlayerFormData {
   name: string
   position: PlayerPosition
@@ -21,6 +24,9 @@ export interface PlayerFormData {
   clean_sheets: number
 }
 
+export type GoalkeeperFormData = PlayerFormData
+
 export const POSITIONS: PlayerPosition[] = ['Forward', 'Midfielder', 'Defender', 'Goalkeeper']
+export const OUTFIELD_POSITIONS: PlayerPosition[] = ['Forward', 'Midfielder', 'Defender']
 
 export const isGoalkeeper = (position: PlayerPosition) => position === 'Goalkeeper'

@@ -16,11 +16,11 @@ import {
   Legend,
   CartesianGrid,
 } from "recharts"
-import type { Player, Goalkeeper } from "@/lib/types"
+import type { Player } from "@/lib/types"
 
 interface AnalyticsChartsProps {
   players: Player[]
-  goalkeepers: Goalkeeper[]
+  goalkeepers: Player[]
 }
 
 const COLORS = [
